@@ -36,24 +36,30 @@
 
 ## Быстрый старт
 
-Виртуальное окружение уже создано (`.venv`). Запуск:
+Требования: **Python 3.11+** (чтение TOML-конфига использует стандартный
+модуль `tomllib`). Внешних зависимостей нет — только стандартная библиотека,
+виртуальное окружение не обязательно.
 
-```powershell
-.venv\Scripts\python.exe balancer.py
+Запуск:
+
+```bash
+python3 balancer.py    # на Windows — python balancer.py
 ```
 
 По умолчанию балансировщик слушает `0.0.0.0:3131`, использует стратегию
 `ip-hash-lc` (привязка клиента по IP + перелив на второй апстрим, пока
 закреплённый перегружен), а список апстримов берётся из конфига
-`balancer.toml` (см. раздел «Конфиг» ниже).
+`balancer.toml` (см. раздел «Конфиг» ниже). В репозитории конфиг содержит
+заглушки (`proxy1.example`, `proxy2.example`) — замени их на адреса своих
+прокси.
 
 Свои параметры:
 
-```powershell
-.venv\Scripts\python.exe balancer.py --port 8080 --upstreams http://proxy1.example:3130 http://proxy2.example:3130
-.venv\Scripts\python.exe balancer.py --strategy least-connections
-.venv\Scripts\python.exe balancer.py --strategy ip-hash
-.venv\Scripts\python.exe balancer.py --strategy ip-hash-lc
+```bash
+python3 balancer.py --port 8080 --upstreams http://proxy1.example:3130 http://proxy2.example:3130
+python3 balancer.py --strategy least-connections
+python3 balancer.py --strategy ip-hash
+python3 balancer.py --strategy ip-hash-lc
 ```
 
 Полный список ключей — `python balancer.py --help`.
@@ -167,7 +173,7 @@ docker run --rm -p 3131:3131 -p 3132:3132 \
 
 **1. Как прокси** (клиент указывает балансировщик в настройках прокси):
 
-```powershell
+```bash
 curl -x http://localhost:3131 http://site.example/page
 ```
 
@@ -177,13 +183,13 @@ curl -x http://localhost:3131 http://site.example/page
 
 **2. Как обратный прокси** (обычные запросы на адрес балансировщика):
 
-```powershell
+```bash
 curl http://localhost:3131/api/something
 ```
 
 **3. Статистика:**
 
-```powershell
+```bash
 curl http://localhost:3132/
 ```
 
@@ -264,6 +270,10 @@ keep-alive, CONNECT, передачу тел (`Content-Length` и `chunked`, в 
 `ip-hash` — равномерное распределение 1000 разных IP по апстримам и
 стабильность привязки; и `502`, когда все апстримы легли:
 
-```powershell
-.venv\Scripts\python.exe tests\smoke.py
+```bash
+python3 tests/smoke.py
 ```
+
+## Лицензия
+
+[MIT](LICENSE) — Alexander (R6DJO).
