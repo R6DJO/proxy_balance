@@ -1,0 +1,20 @@
+# Балансировщик нагрузки между HTTP-прокси.
+# Запуск:    docker compose up -d --build
+# Логи:      docker compose logs -f
+# Остановка: docker compose down
+#
+# Настройки (в т.ч. список апстримов) — в balancer.toml рядом с этим файлом;
+# он монтируется в контейнер как /app/balancer.toml (read-only).
+# После правок конфига: docker compose restart
+
+services:
+  balancer:
+    build: .
+    image: proxy-balance
+    container_name: proxy-balance
+    restart: unless-stopped
+    ports:
+      - "3131:3131"  # балансировщик (прокси / обратный прокси)
+      - "3132:3132"  # статистика
+    volumes:
+      - ./balancer.toml:/app/balancer.toml:ro
