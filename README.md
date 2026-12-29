@@ -1,5 +1,8 @@
 # proxy_balance — балансировщик между двумя прокси-серверами
 
+![Python 3.11+](https://img.shields.io/badge/python-3.11%2B-blue)
+![License: MIT](https://img.shields.io/badge/license-MIT-green)
+
 Небольшой балансировщик нагрузки на Python (только стандартная библиотека),
 который раскидывает входящие запросы по двум прокси-серверам. Алгоритм
 выбора апстрима — на выбор: **round-robin**, **least-connections**
